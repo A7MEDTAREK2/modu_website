@@ -149,7 +149,7 @@ class HeroSection extends StatelessWidget {
               ),
             ],
           ),
-        ).animate().fadeIn(duration: 350.ms).slideY(begin: 0.15, end: 0),
+        ).animate().fadeIn(duration: 200.ms).slideY(begin: 0.15, end: 0),
         const SizedBox(height: 22),
 
         Text(
@@ -164,7 +164,7 @@ class HeroSection extends StatelessWidget {
             color: ColorConstants.textWhite,
             height: 1.22,
           ),
-        ).animate().fadeIn(duration: 450.ms, delay: 80.ms).slideY(begin: 0.15, end: 0),
+        ).animate().fadeIn(duration: 200.ms).slideY(begin: 0.15, end: 0),
         const SizedBox(height: 14),
 
         Directionality(
@@ -182,7 +182,7 @@ class HeroSection extends StatelessWidget {
               ),
             ),
           ),
-        ).animate().fadeIn(duration: 450.ms, delay: 140.ms),
+        ).animate().fadeIn(duration: 200.ms),
         const SizedBox(height: 18),
 
         Text(
@@ -197,7 +197,7 @@ class HeroSection extends StatelessWidget {
             color: ColorConstants.textSecondary,
             height: 1.7,
           ),
-        ).animate().fadeIn(duration: 500.ms, delay: 200.ms),
+        ).animate().fadeIn(duration: 200.ms),
         const SizedBox(height: 30),
 
         Wrap(
@@ -256,7 +256,7 @@ class HeroSection extends StatelessWidget {
               ),
             ),
           ],
-        ).animate().fadeIn(duration: 500.ms, delay: 260.ms),
+        ).animate().fadeIn(duration: 200.ms),
         const SizedBox(height: 30),
 
         Wrap(
@@ -269,7 +269,7 @@ class HeroSection extends StatelessWidget {
             _pill(context, Icons.cloud_sync_rounded, isAr ? 'مزامنة سحابية' : 'Cloud Sync'),
             _pill(context, Icons.storefront_rounded, isAr ? '9 أنشطة مدعومة' : '9 Business Sectors'),
           ],
-        ).animate().fadeIn(duration: 550.ms, delay: 320.ms),
+        ).animate().fadeIn(duration: 200.ms),
       ],
     );
   }
@@ -470,7 +470,7 @@ class HeroSection extends StatelessWidget {
                               ),
                               Expanded(
                                 child: Image.asset(
-                                  'assets/images/modu_mobile_app.png',
+                                  'assets/images/modu_mobile_app.webp',
                                   fit: BoxFit.cover,
                                   alignment: Alignment.topCenter,
                                   width: double.infinity,
@@ -530,7 +530,7 @@ class HeroSection extends StatelessWidget {
               ),
             ),
           ),
-        ).animate().fadeIn(duration: 600.ms, delay: 180.ms).slideY(begin: 0.08, end: 0);
+        ).animate().fadeIn(duration: 200.ms).slideY(begin: 0.08, end: 0);
       },
     );
   }

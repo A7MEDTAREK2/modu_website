@@ -109,7 +109,7 @@ class _ProjectsSectionState extends State<ProjectsSection> {
         'tags': isAr
             ? ['متابعة الفروع', 'تحويل مخزون', 'مشتريات وموردين', 'تقارير فورية']
             : ['Multi-Branch', 'Stock Transfers', 'Purchases & Suppliers', 'Live Reports'],
-        'image': 'assets/images/modu_mobile_app.png',
+        'image': 'assets/images/modu_mobile_app.webp',
         'isPhone': true,
         'accent': ColorConstants.emerald,
       },

@@ -22,7 +22,18 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/
+    - assets/images/modu_analytics.png
+    - assets/images/modu_icon.webp
+    - assets/images/modu_inventory.png
+    - assets/images/modu_mobile_app.webp
+    - assets/images/modu_pos_cashier.png
+    - assets/images/modu_pos_dark.png
+    - assets/images/modu_pos_light.png
+    - assets/images/modu_print_calc.png
+    - assets/images/modu_restaurant.png
+    - assets/images/modu_sales_log.jpg
+    - assets/images/modu_split_pay.jpg
+    - assets/images/profile.webp
 
   fonts:
     - family: Dubai

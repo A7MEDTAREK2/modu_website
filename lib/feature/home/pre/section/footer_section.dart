@@ -95,7 +95,7 @@ class FooterSection extends StatelessWidget {
               border: Border.all(
                   color: ColorConstants.lightBlue.withOpacity(0.45)),
             ),
-            child: Image.asset('assets/images/modu_icon.png',
+            child: Image.asset('assets/images/modu_icon.webp',
                 fit: BoxFit.contain),
           ),
           const SizedBox(width: 12),

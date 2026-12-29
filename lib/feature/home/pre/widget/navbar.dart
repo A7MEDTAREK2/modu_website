@@ -295,7 +295,7 @@ class Navbar extends StatelessWidget {
                   ],
                 ),
                 child: Image.asset(
-                  'assets/images/modu_icon.png',
+                  'assets/images/modu_icon.webp',
                   fit: BoxFit.contain,
                 ),
               ),

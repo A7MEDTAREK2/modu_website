@@ -432,7 +432,7 @@ class _ContactSectionState extends State<ContactSection> {
                   child: Transform.scale(
                     scale: 1.12,
                     child: Image.asset(
-                      'assets/images/profile.png',
+                      'assets/images/profile.webp',
                       fit: BoxFit.cover,
                     ),
                   ),

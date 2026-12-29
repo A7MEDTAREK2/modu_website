@@ -24,14 +24,26 @@ class _HomePageState extends State<HomePage> {
 
   int _currentNavIndex = 0;
   bool _isAutoScrolling = false;
+  int _visibleCount = 1;
+  int _navigation = 0;
+
+  void _loadAhead() {
+    if (!mounted || !_scrollController.hasClients || _visibleCount >= 8) return;
+    if (_scrollController.position.extentAfter < 320) {
+      setState(() => _visibleCount++);
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadAhead());
+    }
+  }
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadAhead());
   }
 
   void _onScroll() {
+    _loadAhead();
     if (_isAutoScrolling) return;
 
     int activeIndex = 0;
@@ -53,11 +65,17 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _scrollToSection(int index) async {
     if (index < 0 || index >= _sectionKeys.length) return;
+    final navigation = ++_navigation;
+    // Process precedes Contact. Include the footer for bottom alignment.
+    final requiredCount = index == 5 ? 8 : index + 1;
     setState(() {
+      if (_visibleCount < requiredCount) _visibleCount = requiredCount;
       _currentNavIndex = index;
       _isAutoScrolling = true;
     });
 
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted || navigation != _navigation) return;
     if (index == 0) {
       await _scrollController.animateTo(
         0,
@@ -76,9 +94,7 @@ class _HomePageState extends State<HomePage> {
       }
     }
 
-    Future.delayed(const Duration(milliseconds: 180), () {
-      if (mounted) _isAutoScrolling = false;
-    });
+    if (mounted && navigation == _navigation) _isAutoScrolling = false;
   }
 
   @override
@@ -97,50 +113,53 @@ class _HomePageState extends State<HomePage> {
             Navbar(
               selectedIndex: _currentNavIndex,
               onItemSelected: _scrollToSection,
-            )
-                .animate()
-                .fadeIn(duration: 300.ms)
-                .slideY(begin: -0.15, end: 0),
+            ).animate().fadeIn(duration: 300.ms).slideY(begin: -0.15, end: 0),
             Expanded(
-              child: SingleChildScrollView(
-                controller: _scrollController,
-                physics: const BouncingScrollPhysics(),
-                child: Column(
-                  children: [
-                    KeyedSubtree(
-                      key: _sectionKeys[0],
-                      child: HeroSection(
-                        onBookDemoPressed: () => _scrollToSection(5),
-                        onExploreScreensPressed: () => _scrollToSection(4),
+              child: NotificationListener<ScrollMetricsNotification>(
+                onNotification: (metrics) {
+                  if (metrics.depth == 0) _loadAhead();
+                  return false;
+                },
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  child: Column(
+                    children: <Widget>[
+                      KeyedSubtree(
+                        key: _sectionKeys[0],
+                        child: HeroSection(
+                          onBookDemoPressed: () => _scrollToSection(5),
+                          onExploreScreensPressed: () => _scrollToSection(4),
+                        ),
                       ),
-                    ),
-                    KeyedSubtree(
-                      key: _sectionKeys[1],
-                      child: const ProjectsSection(),
-                    ),
-                    KeyedSubtree(
-                      key: _sectionKeys[2],
-                      child: const ServicesSection(),
-                    ),
-                    KeyedSubtree(
-                      key: _sectionKeys[3],
-                      child: const TechStackSection(),
-                    ),
-                    KeyedSubtree(
-                      key: _sectionKeys[4],
-                      child: const AboutSection(),
-                    ),
-                    const ProcessSection(),
-                    KeyedSubtree(
-                      key: _sectionKeys[5],
-                      child: const ContactSection(),
-                    ),
-                    RepaintBoundary(
-                      child: FooterSection(
-                        onBackToTop: () => _scrollToSection(0),
+                      KeyedSubtree(
+                        key: _sectionKeys[1],
+                        child: const ProjectsSection(),
                       ),
-                    ),
-                  ],
+                      KeyedSubtree(
+                        key: _sectionKeys[2],
+                        child: const ServicesSection(),
+                      ),
+                      KeyedSubtree(
+                        key: _sectionKeys[3],
+                        child: const TechStackSection(),
+                      ),
+                      KeyedSubtree(
+                        key: _sectionKeys[4],
+                        child: const AboutSection(),
+                      ),
+                      const ProcessSection(),
+                      KeyedSubtree(
+                        key: _sectionKeys[5],
+                        child: const ContactSection(),
+                      ),
+                      RepaintBoundary(
+                        child: FooterSection(
+                          onBackToTop: () => _scrollToSection(0),
+                        ),
+                      ),
+                    ].take(_visibleCount).toList(),
+                  ),
                 ),
               ),
             ),
